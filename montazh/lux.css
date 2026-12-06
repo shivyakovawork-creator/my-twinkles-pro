@@ -1,0 +1,156 @@
+/* «Дорого-богато» (Юля 06.12: «не просто такой девчачий, бордовый… чтоб он очень дорого выглядел»).
+   Чёрный + слоновая кость + жемчуг, антиква Playfair для заголовков, Inter для текста, тонкие линии вместо теней.
+   Подключается после styles.css; убрать этот файл = вернуть прежний вид (кроме оттенков теней). */
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-VF.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/fonts/PlayfairDisplay-Italic-VF.ttf);font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-VF.ttf);font-weight:100 900;font-display:swap}
+
+:root{
+  --cream:#F4F1EB; --cream2:#E8E3DA; --paper:#FBFAF7; --blush:#E6DFD3;
+  --wine:#121110; --wine2:#000; --wine-soft:rgba(18,17,16,.06); --wine-hl:rgba(18,17,16,.12);
+  --ink:#121110; --ink2:#4A4640; --muted:#8D877E; --line:rgba(18,17,16,.12);
+  --night:#0E0D0C; --night2:#191816; --pearl:#D6CCBC; --pearl2:#A79C8B;
+  --r:10px;
+}
+html,body{background:#E4DFD6}
+body{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:-.005em}
+.app{background:var(--cream);background-image:none;box-shadow:0 0 0 1px rgba(18,17,16,.06),0 30px 80px rgba(0,0,0,.10)}
+em{font-family:Playfair,Georgia,serif;font-style:italic;font-weight:400;color:inherit;letter-spacing:-.01em}
+
+/* типографика */
+.logo{color:var(--ink)}
+.eyebrow{font-weight:500;font-size:10.5px;letter-spacing:.3em;color:var(--muted)}
+.eyebrow.light{color:var(--pearl2)}
+.h1{font-family:Playfair,Georgia,serif;font-weight:400;font-size:42px;line-height:1.04;letter-spacing:-.02em}
+.h1 em{font-size:44px;font-weight:400;margin-top:2px;color:var(--ink2)}
+.h2{font-family:Playfair,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-.015em}
+.h2 em{font-size:1em;color:var(--ink2)}
+.h2.light,.sub.light{color:#F4F1EB}.h2.light em{color:var(--pearl)}
+.lead,.sub{font-weight:300;color:var(--ink2)}
+.note,.hint{font-weight:300}
+
+/* кнопки: чёрные, прописные, без цветных теней */
+.btn{border-radius:6px;font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.btn.primary{background:var(--ink);color:#F4F1EB;box-shadow:none}
+.btn.primary:active{background:#000}
+.btn.ghost{border-radius:6px;background:transparent;border:1px solid var(--ink)}
+.link{color:var(--ink);font-weight:500;text-decoration-color:rgba(18,17,16,.3)}
+.toplink{font-weight:500;letter-spacing:.04em;border-bottom-color:var(--ink)}
+
+/* лендинг */
+.topbar{border-bottom:1px solid var(--line)}
+.pill{background:transparent;border:1px solid var(--line);color:var(--ink2);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;box-shadow:none;padding:8px 14px}
+.price-row b{font-family:Playfair,serif;font-weight:400;font-size:28px}
+.price-row span{font-weight:300}
+.machine{background:var(--paper);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.08);border:1px solid var(--line)}
+.m-in{background:var(--cream);border-radius:8px}
+.m-in img{border-radius:6px;object-position:50% 12%}            /* голова в «видео» не обрезается */
+.m-in.voice .wave{border-radius:6px}
+.m-in span{font-weight:500;letter-spacing:.02em}
+.m-arrows{color:var(--muted)}
+.m-core{background:linear-gradient(160deg,#1C1B19 0%,#050505 100%);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.m-core-title{font-family:Playfair,serif;font-size:24px;font-weight:400;color:var(--pearl)}
+.m-bar i{background:var(--pearl)}
+.m-status{font-weight:500;letter-spacing:.22em;font-size:10.5px}
+.m-out{border-radius:8px}
+.m-out-text .tick{border-radius:4px;font-weight:500;letter-spacing:.08em}
+.phone{border-radius:10px;border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.phone.big{border-radius:14px}
+.phone.float{border-radius:14px}
+.chip{font-weight:500;border-radius:4px;letter-spacing:.02em}
+.chip.c2{color:var(--ink)}.chip.c4{background:var(--ink);color:var(--pearl)}
+
+.block.dark{background:var(--night)}
+.pains li{background:transparent;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none;padding:16px 2px;font-weight:400}
+.pains li:first-child{border-top:1px solid var(--line)}
+.ck{background:none;border:1px solid var(--ink)}
+.ck::after{border-color:var(--ink);left:6px;top:3px;border-width:0 1.5px 1.5px 0}
+.step{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;padding:20px 2px 8px}
+.step .num{font-family:Playfair,serif;font-size:34px;color:var(--pearl)}
+.step h3{font-family:Playfair,serif;font-weight:400;font-size:21px}
+.step p{font-weight:300}
+.reel-strip figcaption b{font-weight:500}
+.math{background:var(--paper)}
+.calc{border-radius:8px}
+.calc-row b{font-family:Playfair,serif;font-weight:400;font-size:22px}
+.calc-row.strike b{text-decoration-color:var(--ink2)}
+.calc-row.win{background:var(--ink);color:#F4F1EB}
+.calc-row.win b{color:var(--pearl)}
+.price-card{border-radius:12px;box-shadow:none;border:1px solid var(--line)}
+.price-card::before{display:none}
+.pc-price{font-family:Playfair,serif;font-weight:400;font-size:68px}
+.pc-price span{font-family:Playfair,serif;color:var(--ink2)}
+.incl li{font-weight:400}
+.incl li::before{border-color:var(--ink);border-width:0 0 1.5px 1.5px}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pk{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:8px;padding:14px 12px}
+.pk span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.pk b{font-weight:500;font-size:14px;line-height:1.25}
+.pk i{font-family:Playfair,serif;font-style:normal;font-size:24px;margin-top:6px}
+.pk small{font-size:12px;color:var(--muted);font-weight:300}
+.pk.best{background:var(--ink);color:#F4F1EB;border-color:var(--ink)}
+.pk.best span,.pk.best small{color:var(--pearl2)}.pk.best i{color:var(--pearl)}
+.faq details{background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding:0 2px}
+.faq summary{font-weight:500}
+.faq summary::after{color:var(--ink);font-weight:300}
+.faq details p{font-weight:300}
+.sticky-cta{background:linear-gradient(to top,var(--cream) 60%,rgba(244,241,235,0))}
+
+/* шаги приложения */
+.back{border-radius:50%;background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.dots i{height:2px;background:rgba(18,17,16,.12)}
+.flow-foot{background:linear-gradient(to top,var(--cream) 70%,rgba(244,241,235,0))}
+.seg{border-radius:8px}.seg button{border-radius:6px;font-weight:500}.seg button.on{color:var(--ink)}
+.drop{border-radius:12px;border:1px dashed rgba(18,17,16,.3);background:rgba(251,250,247,.6)}
+.drop-ic{background:var(--paper);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.file-card,.rec,.summary,.ov-card,.switch-row,.slot-row,.ph,.style-card,.pm span{border-radius:10px;box-shadow:none}
+.file-card,.rec,.summary,.switch-row,.style-card{border:1px solid var(--line)}
+.fc-info em{font-family:Inter;color:var(--ink2)}
+.rec-btn{background:var(--ink);box-shadow:0 0 0 8px rgba(18,17,16,.06),0 12px 26px rgba(0,0,0,.25)}
+.tc{color:var(--ink2);background:rgba(18,17,16,.06);font-weight:500}
+.tray{border-radius:14px 14px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.10)}
+.tray-head span{color:var(--ink2)}
+.mat,.slot,.tray-add{border-radius:6px}
+.sum-total b{font-family:Playfair,serif;font-weight:400}
+.field input,.field textarea{border-radius:8px;font:400 16px Inter,sans-serif}
+.okmark{background:var(--ink);color:var(--pearl)}
+.ring-num span{font-family:Playfair,serif;color:var(--ink)}
+.chips button{border-radius:4px;font-weight:500}
+.toast{border-radius:6px;font-weight:500}
+
+/* 48 стилей */
+.sg-chips .chip{border-radius:4px;font-weight:500;font-size:12px;letter-spacing:.04em;background:transparent}
+.sg-chips .chip.on{background:var(--ink);border-color:var(--ink);color:#F4F1EB}
+.sg-num{border-radius:3px;font-weight:500}
+.sg-card{border-radius:10px}
+.sg-card .phone{border-radius:6px;border:0}
+.sg-card b{font-weight:500}
+.sg-play{background:rgba(244,241,235,.92);color:var(--ink)}
+.style-card.on{border-color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.10)}
+.sv-box video{border-radius:12px}
+.pill{letter-spacing:.14em;font-size:10px;white-space:nowrap}
+.pk i{margin-top:auto;padding-top:10px}
+.reel-strip{scroll-padding-left:20px}
+
+/* бордовый как маленький акцент (Юля 06.12: «оставила бы бордовый акцент… чуть-чуть, а то чёрная кнопка как-то не очень») */
+:root{--accent:#6B1A2B;--accent2:#521221}
+.m-in .m-vid{width:100%;height:74px;object-fit:cover;object-position:50% 60%;border-radius:6px}
+.btn.primary{background:linear-gradient(180deg,#76202F 0%,var(--accent2) 100%);color:#F7F1EA;box-shadow:0 10px 24px rgba(82,18,33,.22)}
+.btn.primary:active{background:var(--accent2)}
+.sg-chips .chip.on,.chips button.on{background:var(--accent);border-color:var(--accent)}
+.calc-row.win,.pk.best{background:var(--accent);border-color:var(--accent)}
+.calc-row.win b,.pk.best i{color:#F1DCCF}
+.calc-row.strike b{text-decoration-color:var(--accent)}
+.h1 em,.h2 em{color:var(--accent)}
+.h2.light em{color:var(--pearl)}
+.incl li::before,.ck::after{border-color:var(--accent)}
+.ck{border-color:var(--accent)}
+.style-card.on{border-color:var(--accent)}
+.style-card.on .radio{border-color:var(--accent);background:var(--accent)}
+.dots i.on,.bar i,.ring-fg{background:var(--accent);stroke:var(--accent)}
+.logo{color:var(--accent)}
+.toplink{border-bottom-color:var(--accent)}
+.chip.c4{background:var(--accent);color:#F7F1EA}
+
+.sv-order{margin-top:14px;text-decoration:none}
+.sv-soon{color:#cfc6b8;font-size:13px;margin-top:12px;text-align:center}

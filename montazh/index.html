@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#F4EEE8">
+<title>Монтаж рилсов · my.twinkles</title>
+<link rel="stylesheet" href="styles.css?v=lux3">
+<link rel="stylesheet" href="lux.css?v=lux3">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ============ 0. СТАРТ (лендинг) ============ -->
+<section class="screen landing" data-screen="start">
+  <header class="topbar">
+    <div class="logo">my.twinkles</div>
+    <a class="toplink" href="#how" data-scroll="how">как это работает ↓</a>
+  </header>
+
+  <div class="hero">
+    <div class="pill">монтаж рилсов в стиле @my.twinkles</div>
+    <h1 class="h1">Рилс, который<br><em>досмотрят до&nbsp;конца</em></h1>
+    <p class="lead">Загружаешь видео или голосовое — получаешь смонтированный ролик прямо в&nbsp;Telegram. Без&nbsp;монтажёра за&nbsp;3–4&nbsp;тысячи и&nbsp;без&nbsp;CapCut по&nbsp;вечерам.</p>
+    <div class="price-row">
+      <div><b>390 ₽</b><span>за ролик</span></div>
+      <i></i>
+      <div><b>1 правка</b><span>бесплатно</span></div>
+    </div>
+
+    <!-- «монтажный стол»: материалы → машина → готовый рилс -->
+    <div class="machine" aria-label="как собирается ролик">
+      <div class="m-inputs">
+        <div class="m-in"><video class="m-vid" src="assets/video/drive.mp4" poster="assets/img/poster_drive.jpg" muted autoplay loop playsinline></video><span>видео</span></div>
+        <div class="m-in voice"><div class="wave sm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>или голос</span></div>
+        <div class="m-in stack"><img src="assets/img/p12.jpg" alt=""><img src="assets/img/p05.jpg" alt=""><img src="assets/img/p13.jpg" alt=""><span>скрины, фото</span></div>
+      </div>
+      <div class="m-arrows"><span>⌄</span></div>
+      <div class="m-core">
+        <div class="m-core-title">монтажный стол</div>
+        <div class="m-bar"><i></i></div>
+        <div class="m-status" id="machineStatus">расшифровываю голос…</div>
+      </div>
+      <div class="m-arrows"><span>⌄</span></div>
+      <div class="m-out">
+        <div class="phone mini"><video src="assets/video/ready.mp4" poster="assets/img/poster_ready.jpg" muted autoplay loop playsinline></video></div>
+        <div class="m-out-text">
+          <div class="tick">готово ✓</div>
+          <p>субтитры, выделенные слова, вставки по&nbsp;фразам и&nbsp;обложка — ролик уже в&nbsp;боте</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- тёмный блок: стена кадров -->
+  <div class="wall">
+    <div class="wall-cols">
+      <div class="col up"><img src="assets/img/m01.jpg"><img src="assets/img/p02.jpg"><img src="assets/img/m07.jpg"><img src="assets/img/p10.jpg"><img src="assets/img/m01.jpg"><img src="assets/img/p02.jpg"><img src="assets/img/m07.jpg"><img src="assets/img/p10.jpg"></div>
+      <div class="col down"><img src="assets/img/m05.jpg"><img src="assets/img/p15.jpg"><img src="assets/img/m11.jpg"><img src="assets/img/p09.jpg"><img src="assets/img/m05.jpg"><img src="assets/img/p15.jpg"><img src="assets/img/m11.jpg"><img src="assets/img/p09.jpg"></div>
+      <div class="col up slow"><img src="assets/img/p14.jpg"><img src="assets/img/m10.jpg"><img src="assets/img/p01.jpg"><img src="assets/img/m02.jpg"><img src="assets/img/p14.jpg"><img src="assets/img/m10.jpg"><img src="assets/img/p01.jpg"><img src="assets/img/m02.jpg"></div>
+    </div>
+    <div class="wall-shade"></div>
+    <div class="wall-content">
+      <div class="eyebrow light">говоришь ты — монтирую я</div>
+      <div class="float-wrap">
+        <div class="phone float"><video src="assets/video/ribbon.mp4" poster="assets/img/poster_ribbon.jpg" muted autoplay loop playsinline></video></div>
+        <span class="chip c1">субтитры ✓</span>
+        <span class="chip c2">[плашки-термины]</span>
+        <span class="chip c3">вставки по фразам ✓</span>
+        <span class="chip c4">обложка ✓</span>
+      </div>
+      <h2 class="h2 light">Твоё голосовое —<br><em>уже почти готовый рилс</em></h2>
+      <p class="sub light">Видео, которые месяцами лежат в&nbsp;галерее несмонтированными, превращаются в&nbsp;ролики за&nbsp;вечер.</p>
+    </div>
+  </div>
+
+  <!-- для кого -->
+  <div class="block">
+    <div class="eyebrow">для кого это</div>
+    <h2 class="h2">Идеально, если ты…</h2>
+    <ul class="pains">
+      <li><span class="ck"></span>платишь монтажёру <b>3–4 тысячи за&nbsp;один ролик</b></li>
+      <li><span class="ck"></span>сидишь в&nbsp;CapCut до&nbsp;ночи вместо работы с&nbsp;клиентами</li>
+      <li><span class="ck"></span>снимаешь, а&nbsp;ролики так и&nbsp;лежат в&nbsp;галерее</li>
+      <li><span class="ck"></span>не&nbsp;хочешь показывать лицо — <b>хватит голосового</b></li>
+      <li><span class="ck"></span>хочешь выпускать рилсы каждый день, а&nbsp;не&nbsp;раз в&nbsp;месяц</li>
+    </ul>
+  </div>
+
+  <!-- как это работает -->
+  <div class="block dark" id="how">
+    <div class="eyebrow light">всего четыре шага</div>
+    <h2 class="h2 light">Как это <em>работает</em></h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Загружаешь видео или голосовое</h3><p>Прямо с&nbsp;телефона, в&nbsp;Telegram. Говорящая голова, прогулка, просто голос — подойдёт всё.</p></div>
+      <div class="step"><div class="num">02</div><h3>Раскладываешь скрины по&nbsp;фразам</h3><p>Перетаскиваешь фото и&nbsp;скрины на&nbsp;нужные слова. Или жмёшь «пусть ИИ расставит сам».</p></div>
+      <div class="step"><div class="num">03</div><h3>Выбираешь стиль</h3><p>48 стилей: говорящая голова, графика, без лица, до&nbsp;и&nbsp;после.</p></div>
+      <div class="step"><div class="num">04</div><h3>Получаешь ролик в&nbsp;боте</h3><p>Там же скачиваешь и&nbsp;пишешь правки. Одна правка — бесплатно.</p></div>
+    </div>
+  </div>
+
+  <!-- стили -->
+  <div class="block">
+    <div class="eyebrow">стили обработки · 48</div>
+    <h2 class="h2">Выбери, <em>как будет звучать</em> твой ролик</h2>
+    <div class="sg-chips" data-sg="land"></div>
+    <div class="reel-strip sg-strip" id="landStyles"></div>
+    <p class="note">нажми на&nbsp;ролик, чтобы посмотреть целиком со&nbsp;звуком</p>
+  </div>
+
+  <!-- математика -->
+  <div class="block math">
+    <div class="eyebrow">математика</div>
+    <h2 class="h2">30 роликов в&nbsp;месяц —<br><em>столько выпускает эксперт</em></h2>
+    <div class="calc">
+      <div class="calc-row strike"><span>монтажёр</span><span>30 × 3 000 ₽</span><b>90 000 ₽</b></div>
+      <div class="calc-row win"><span>здесь</span><span>30 × 390 ₽</span><b>11 700 ₽</b></div>
+    </div>
+    <p class="note">и не нужно ждать, пока монтажёр «посмотрит вечером»</p>
+  </div>
+
+  <!-- цена -->
+  <div class="block">
+    <div class="price-card">
+      <div class="eyebrow">что входит</div>
+      <div class="pc-price">390 <span>₽</span></div>
+      <div class="pc-sub">за один ролик · оплата картой или СБП через Robokassa</div>
+      <ul class="incl">
+        <li>монтаж в&nbsp;одном из&nbsp;48 стилей</li>
+        <li>субтитры и&nbsp;выделенные главные слова</li>
+        <li>твои скрины и&nbsp;фото на&nbsp;нужных фразах</li>
+        <li>обложка для ленты</li>
+        <li>одна правка бесплатно</li>
+      </ul>
+      <div class="packs">
+        <div class="pk"><span>пакет</span><b>10 роликов</b><i>2 990 ₽</i><small>299 ₽ за ролик</small></div>
+        <div class="pk best"><span>подписка</span><b>30 роликов в&nbsp;месяц</b><i>6 900 ₽</i><small>230 ₽ за ролик</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- вопросы -->
+  <div class="block faq-block">
+    <div class="eyebrow">перед тем как начать</div>
+    <h2 class="h2">Остались <em>вопросы?</em></h2>
+    <div class="faq">
+      <details><summary>Нужно показывать лицо?</summary><p>Нет. Хватит голосового — для этого есть стиль «голосовой коллаж»: текст, картинки и твои скрины под твой голос.</p></details>
+      <details><summary>Сколько ждать ролик?</summary><p>Готовый ролик приходит в Telegram в течение 30 минут (в часы большой загрузки до 24 часов).</p></details>
+      <details><summary>А если мне не понравится?</summary><p>Одна правка бесплатно: пишешь текстом или голосом, что поменять, — например «0:12 убрать скрин» или «другой хук».</p></details>
+      <details><summary>Можно с телефона?</summary><p>Да, всё делается в Telegram: загрузка, оплата, готовый ролик и правки.</p></details>
+      <details><summary>Что будет с моим видео?</summary><p>Храним только пока делаем ролик и правки, потом удаляем. Подробно — в <a href="../politika.html">политике обработки данных</a>.</p></details>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="logo sm">my.twinkles</div>
+    <p>монтаж рилсов · 390 ₽ за ролик · оплата картой или СБП через Robokassa</p><p>ИП Шивякова Юлия Андреевна · ИНН 233502963206 · ОГРНИП 323237500191278<br>Telegram <a href="https://t.me/Shivyakovaylia">@Shivyakovaylia</a> · <a href="mailto:shivyakova.work@gmail.com">shivyakova.work@gmail.com</a> · +7 909 468-44-23</p><p><a href="../oferta.html">Публичная оферта</a> · <a href="../politika.html">Политика обработки данных</a> · <a href="../soglasie.html">Согласие на обработку</a></p>
+  </footer>
+
+  <div class="sticky-cta"><a class="btn primary" href="https://t.me/montazh_reeels_bot" target="_blank" rel="noopener">заказать монтаж — 390 ₽</a></div>
+</section>
+
+<!-- ============ 1. ЗАГРУЗКА ============ -->
+<section class="screen flow" data-screen="upload">
+  <div class="flow-head"><button class="back" data-back>‹</button><div class="dots" data-step="1"></div></div>
+  <div class="flow-body">
+    <div class="eyebrow">шаг 1 · исходник</div>
+    <h2 class="h2">Что монтируем?</h2>
+    <div class="seg" role="tablist">
+      <button class="on" data-tab="video">видео</button>
+      <button data-tab="voice">голосовое</button>
+    </div>
+
+    <div class="tabpane" data-pane="video">
+      <label class="drop" id="dropVideo">
+        <input type="file" accept="video/*" hidden id="fileVideo">
+        <div class="drop-ic">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="6" width="28" height="36" rx="5"/><path d="M21 19l8 5-8 5z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <b>Нажми, чтобы выбрать видео</b>
+        <span>вертикальное, до 2 минут</span>
+      </label>
+      <button class="link" id="sampleVideo">или взять видео-пример</button>
+      <div class="file-card" id="videoCard" hidden>
+        <div class="fc-thumb"><img id="videoThumb" src="assets/img/upload_main.jpg" alt=""><video id="videoPrev" muted playsinline hidden></video></div>
+        <div class="fc-info"><b id="videoName">разбор_эрмесовка.mp4</b><span id="videoMeta">0:35 · 1080×1920</span><div class="bar"><i id="videoBar"></i></div><em id="videoState">загружаю…</em></div>
+        <button class="x" data-clear="video">×</button>
+      </div>
+    </div>
+
+    <div class="tabpane" data-pane="voice" hidden>
+      <div class="rec">
+        <div class="wave big" id="recWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rec-time" id="recTime">0:00</div>
+        <button class="rec-btn" id="recBtn" aria-label="записать"><span></span></button>
+        <p class="hint" id="recHint">Нажми и наговори текст ролика, как подруге. Можно с&nbsp;паузами — их вырежу.</p>
+      </div>
+      <button class="link" id="voiceFile">или загрузить готовое голосовое</button>
+      <input type="file" accept="audio/*" hidden id="fileVoice">
+    </div>
+  </div>
+  <div class="flow-foot"><button class="btn primary" id="uploadNext" data-go="transcript" disabled>дальше</button></div>
+</section>
+
+<!-- ============ 2. РАСШИФРОВКА ============ -->
+<section class="screen flow" data-screen="transcript">
+  <div class="flow-head"><button class="back" data-back>‹</button><div class="dots" data-step="2"></div></div>
+  <div class="flow-body">
+    <div class="eyebrow">шаг 2 · текст</div>
+    <h2 class="h2">Проверь, <em>что я услышала</em></h2>
+    <div class="listening" id="listening">
+      <div class="wave big live"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>слушаю и расшифровываю…</p>
+    </div>
+    <div id="transcriptWrap" hidden>
+      <p class="hint">Нажми на слово — выделю его в ролике <span class="hl-demo">вот так</span>. Карандаш — исправить текст.</p>
+      <ol class="phrases" id="phrases"></ol>
+    </div>
+  </div>
+  <div class="flow-foot"><button class="btn primary" data-go="materials" id="trNext" disabled>текст верный</button></div>
+</section>
+
+<!-- ============ 3. МАТЕРИАЛЫ ============ -->
+<section class="screen flow" data-screen="materials">
+  <div class="flow-head"><button class="back" data-back>‹</button><div class="dots" data-step="3"></div></div>
+  <div class="flow-body">
+    <div class="eyebrow">шаг 3 · вставки</div>
+    <h2 class="h2">Разложи скрины <em>по фразам</em></h2>
+    <p class="hint">Перетащи фото на фразу — оно появится в ролике, пока ты это говоришь.</p>
+    <label class="switch-row">
+      <span><b>Пусть ИИ расставит сам</b><small>подберу по смыслу, потом можно поправить</small></span>
+      <input type="checkbox" id="aiToggle"><i class="switch"></i>
+    </label>
+    <ol class="phrases slots" id="slotList"></ol>
+  </div>
+  <div class="tray">
+    <div class="tray-head"><b>Твои материалы</b><span id="placedCount">0 из 4 на месте</span></div>
+    <div class="tray-items" id="tray">
+      <label class="tray-add"><input type="file" accept="image/*,video/*" multiple hidden id="fileMats"><span>+</span></label>
+    </div>
+    <button class="btn primary" data-go="style">дальше</button>
+  </div>
+</section>
+
+<!-- ============ 4. СТИЛЬ ============ -->
+<section class="screen flow" data-screen="style">
+  <div class="flow-head"><button class="back" data-back>‹</button><div class="dots" data-step="4"></div></div>
+  <div class="flow-body">
+    <div class="eyebrow">шаг 4 · стиль</div>
+    <h2 class="h2">Выбери <em>стиль обработки</em></h2>
+    <p class="hint">нажми ▶, чтобы посмотреть ролик целиком со&nbsp;звуком</p>
+    <div class="sg-chips" data-sg="pick"></div>
+    <div class="sg-grid" id="pickStyles"></div>
+  </div>
+  <div class="flow-foot"><button class="btn primary" data-go="pay" id="styleNext" disabled>выбрать стиль</button></div>
+</section>
+
+<!-- ============ 5. ОПЛАТА ============ -->
+<section class="screen flow" data-screen="pay">
+  <div class="flow-head"><button class="back" data-back>‹</button><div class="dots" data-step="5"></div></div>
+  <div class="flow-body">
+    <div class="eyebrow">шаг 5 · оплата</div>
+    <h2 class="h2">Почти <em>готово</em></h2>
+    <div class="summary">
+      <div class="sum-row"><span>Стиль</span><b id="sumStyle">Эстетичный с голосом</b></div>
+      <div class="sum-row"><span>Длина ролика</span><b>0:35</b></div>
+      <div class="sum-row"><span>Вставки</span><b id="sumMats">4 фото</b></div>
+      <div class="sum-row"><span>Обложка</span><b>✓</b></div>
+      <div class="sum-row"><span>Правка</span><b>1 бесплатно</b></div>
+      <div class="sum-total"><span>Итого</span><b>390 ₽</b></div>
+    </div>
+    <div class="field">
+      <label for="email">Почта для чека</label>
+      <input id="email" type="email" inputmode="email" placeholder="name@mail.ru" autocomplete="off">
+    </div>
+    <div class="paymethods">
+      <label class="pm"><input type="radio" name="pm" checked><span><b>СБП</b><small>через приложение банка</small></span></label>
+      <label class="pm"><input type="radio" name="pm"><span><b>Картой</b><small>Visa, Mastercard, Мир</small></span></label>
+    </div>
+    <label class="agree"><input type="checkbox" id="agree" checked><span>Соглашаюсь с <a href="../oferta.html">офертой</a> и <a href="../politika.html">обработкой данных</a></span></label>
+    <p class="proto">прототип: оплата не настоящая, деньги не списываются</p>
+  </div>
+  <div class="flow-foot"><button class="btn primary" id="payBtn">оплатить 390 ₽</button></div>
+  <div class="overlay" id="payOverlay" hidden>
+    <div class="ov-card"><div class="spinner" id="paySpin"></div><div class="okmark" id="payOk" hidden>✓</div><p id="payText">переходим к оплате…</p></div>
+  </div>
+</section>
+
+<!-- ============ 6. ОЧЕРЕДЬ ============ -->
+<section class="screen flow center" data-screen="queue">
+  <div class="flow-body">
+    <div class="ring">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg>
+      <div class="ring-num"><span id="qMin">~7</span><small>минут</small></div>
+    </div>
+    <h2 class="h2 c">Монтирую <em>твой рилс</em></h2>
+    <p class="sub c" id="qPos">Перед тобой 2 ролика. Можно закрыть приложение — пришлю ролик в бот.</p>
+    <ul class="qsteps" id="qsteps">
+      <li>оплата получена</li>
+      <li>текст и субтитры</li>
+      <li>вставки по фразам</li>
+      <li>монтаж в стиле</li>
+      <li>обложка</li>
+    </ul>
+    <button class="link" id="skipWait">прототип: пропустить ожидание</button>
+  </div>
+</section>
+
+<!-- ============ 7. ГОТОВО ============ -->
+<section class="screen flow" data-screen="ready">
+  <div class="flow-head"><button class="back" data-go="start">‹</button><div class="dots done"></div></div>
+  <div class="flow-body">
+    <div class="eyebrow">готово</div>
+    <h2 class="h2">Твой рилс <em>готов</em></h2>
+    <div class="ready-video">
+      <div class="phone big"><video id="readyVideo" src="assets/video/ready.mp4" poster="assets/img/poster_ready.jpg" playsinline controls></video></div>
+    </div>
+    <p class="hint c">Он уже в боте — там удобно скачать и сразу написать правки.</p>
+    <div class="btn-row">
+      <a class="btn ghost" href="assets/video/ready.mp4" download="reels_my_twinkles.mp4">скачать</a>
+      <button class="btn ghost" data-go="edits">нужны правки</button>
+    </div>
+  </div>
+  <div class="flow-foot"><button class="btn primary" data-go="upload" data-reset>смонтировать ещё — 390 ₽</button></div>
+</section>
+
+<!-- ============ 8. ПРАВКИ ============ -->
+<section class="screen flow" data-screen="edits">
+  <div class="flow-head"><button class="back" data-back>‹</button><div class="dots done"></div></div>
+  <div class="flow-body" id="editsForm">
+    <div class="eyebrow">правки · <b>1 бесплатно</b></div>
+    <h2 class="h2">Что <em>поменять?</em></h2>
+    <div class="chips" id="editChips">
+      <button>другой хук в начале</button>
+      <button>поменять музыку</button>
+      <button>субтитры крупнее</button>
+      <button>убрать вставку</button>
+      <button>другой цвет акцента</button>
+      <button>другая обложка</button>
+    </div>
+    <div class="field">
+      <label for="editText">Или напиши своими словами</label>
+      <textarea id="editText" rows="4" placeholder="например: 0:12 убрать скрин, а слово «воронка» выделить сильнее"></textarea>
+    </div>
+    <button class="link">🎙 или скажи голосом</button>
+  </div>
+  <div class="flow-body sent" id="editsSent" hidden>
+    <div class="okmark big">✓</div>
+    <h2 class="h2 c">Приняла <em>правку</em></h2>
+    <p class="sub c">Новый вариант пришлю в бот минут через пять.</p>
+  </div>
+  <div class="flow-foot"><button class="btn primary" id="editSend" disabled>отправить правку</button></div>
+</section>
+
+<div class="toast" id="toast"></div>
+</div>
+<div class="sv-ov" id="svOv" hidden>
+  <div class="sv-box">
+    <button class="sv-x" id="svX" aria-label="закрыть">×</button>
+    <video id="svVid" playsinline controls></video>
+    <div class="sv-cap"><span class="sv-num" id="svNum"></span><b id="svName"></b></div>
+    <a class="btn primary sv-order" id="svOrder" target="_blank" rel="noopener" hidden>заказать в этом стиле — 390 ₽</a>
+    <p class="sv-soon" id="svSoon" hidden>этот стиль скоро появится в боте</p>
+  </div>
+</div>
+<script src="app.js?v=lux3"></script>
+</body>
+</html>
